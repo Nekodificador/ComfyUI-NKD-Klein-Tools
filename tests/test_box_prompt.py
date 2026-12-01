@@ -183,6 +183,16 @@ def test_caption_gets_the_untagged_ids():
     assert tagged.startswith("A runner <silhouette_1>. [")                    # already tagged: untouched
 
 
+def test_one_detection_is_one_sentence():
+    p = build_box_prompt("remove the object", "car_1 from 0:  | [658,50,1000,721] -> remove\n"
+                                              "car_2 from 0:  | [225,96,658,774] -> remove")
+    cap = p[:p.index("[")]
+    assert cap == ("remove the object. In <ref_image_0>, remove <car_1> and <car_2> completely and fill "
+                   "their places with the surrounding background. Keep everything else in the image exactly unchanged. ")
+    mixed = build_box_prompt("", "a_1 from 0: cup | [0,0,9,9] -> remove\nb_1 from 0: lamp | [0,10,9,19] -> remove")
+    assert "the cup <a_1> completely" in mixed and "the lamp <b_1> completely" in mixed
+
+
 def test_sourceless_element_uses_desc_as_written():
     p = build_box_prompt("", "person_1: Change the jacket to blue. | -> [378,542,492,734]")
     assert p.startswith("In <ref_image_0>, change the jacket to blue <person_1>.")
@@ -209,6 +219,8 @@ def test_detection_ids_are_class_nouns():
     assert [e["id"] for e in tagged] == ["perro_1", "perro_2"] and tagged[0]["src"][1] == 0   # tag wins, left first
     more = detection_elements([(0, 0, 9, 9, None)], (10, 10), "keep", tag="perro", taken={"perro_1", "perro_2"})
     assert more[0]["id"] == "perro_3"                                          # chain keeps counting
+    unlabeled = detection_elements([(0, 0, 9, 9, None)], (10, 10), "remove", tag="car")
+    assert unlabeled[0]["desc"] == "car"
 
 
 def test_pixel_boxes_resolved_by_reference_size():

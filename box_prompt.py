@@ -71,21 +71,44 @@ def parse_rows(text: str) -> list[dict]:
     return rows
 
 
-def _mention(r: dict, edit: bool) -> str:
-    """A caption sentence for an element the caption doesn't tag yet (BFL: every <id>
-    appears in the caption next to what it is)."""
-    what = f"the {r['desc']} <{r['id']}>" if r["desc"] else f"<{r['id']}>"
-    if not edit:
-        return f"{r['desc']} <{r['id']}>." if r["desc"] else f"<{r['id']}>."
-    if r["ref"] is None:
-        # no source: new content OR an instruction for what is already there (BFL's
-        # recolor examples), so the desc is used as written
-        return f"{r['desc'].rstrip('.')} <{r['id']}>." if r["desc"] else f"<{r['id']}>."
+def _action(r: dict, edit: bool) -> str | None:
+    """remove / keep / move for a referenced edit row; None for rows whose desc is the sentence."""
+    if not edit or r["ref"] is None:
+        return None
     if r["tgt"] is None:
-        return f"Remove {what} completely and fill its place with the surrounding background."
-    if r["tgt"] == r["src"]:                               # BFL: src == tgt is an anchor
+        return "remove"
+    return "keep" if r["tgt"] == r["src"] else "move"      # BFL: src == tgt is an anchor
+
+
+def _mention(group: list[dict], edit: bool) -> str:
+    """A caption sentence for elements the caption doesn't tag yet (BFL: every <id>
+    appears in the caption next to what it is). Rows of one detection share the action,
+    reference and desc, so they go in one sentence instead of one each."""
+    r = group[0]
+    tags = " and ".join(f"<{g['id']}>" for g in group)
+    action = _action(r, edit)
+    if action is None:
+        # layout, or no source: new content OR an instruction for what is already there
+        # (BFL's recolor examples), so the desc is used as written
+        return f"{r['desc'].rstrip('.') if edit else r['desc']} {tags}.".lstrip() if r["desc"] else f"{tags}."
+    what = f"the {r['desc']} {tags}" if r["desc"] else tags
+    if action == "remove":
+        place = "its place" if len(group) == 1 else "their places"
+        return f"Remove {what} completely and fill {place} with the surrounding background."
+    if action == "keep":
         return f"Keep {what} unchanged."
     return f"Move {what} from <ref_image_{r['ref']}>."
+
+
+def _groups(rows: list[dict], edit: bool) -> list[list[dict]]:
+    """Rows that would say the same sentence, in first-seen order. Rows whose desc is the
+    sentence itself stay alone."""
+    out: dict = {}
+    for r in rows:
+        action = _action(r, edit)
+        key = (action, r["ref"], r["desc"]) if action else ("row", r["id"])
+        out.setdefault(key, []).append(r)
+    return list(out.values())
 
 
 def _emit(caption: str, rows: list[dict]) -> str:
@@ -94,7 +117,7 @@ def _emit(caption: str, rows: list[dict]) -> str:
     if not rows:
         return caption
     edit = any(r["ref"] is not None or r["has_arrow"] for r in rows)
-    missing = [_mention(r, edit) for r in rows if f"<{r['id']}>" not in caption]
+    missing = [_mention(g, edit) for g in _groups([r for r in rows if f"<{r['id']}>" not in caption], edit)]
     if edit and missing:
         # BFL's edit records name the image first and protect the rest. Measured on a
         # detected dog: a bare "Remove …" kept it; this form removed it in 2 of 3 seeds,
@@ -103,6 +126,8 @@ def _emit(caption: str, rows: list[dict]) -> str:
             missing[0] = "In <ref_image_0>, " + missing[0][0].lower() + missing[0][1:]
         if "everything else" not in caption.lower():
             missing.append("Keep everything else in the image exactly unchanged.")
+    if missing and caption and caption[-1] not in ".!?":
+        caption += "."
     caption = " ".join([caption] + missing).strip()
     return f"{caption} {json.dumps(bfl_rows(rows), ensure_ascii=False)}".strip()
 
@@ -269,7 +294,7 @@ def detection_elements(dets, size, action: str, ref: int = 0, desc: str = "", ta
     size = (w, h) of that image, or None when the detector doesn't say: the boxes then stay
     in pixels ("px") and Presampling sizes them with that reference (resolve_px).
     Ids run left to right, as BFL numbers them, named after `tag` (else the label, a short desc, or obj);
-    desc falls back to the detector's label."""
+    desc falls back to the detector's label, then to `tag`, so every <id> is named in the caption."""
     if action not in ("keep", "remove", "new"):
         raise ValueError(f"unknown action {action!r}")
     taken = set() if taken is None else taken
@@ -278,7 +303,7 @@ def detection_elements(dets, size, action: str, ref: int = 0, desc: str = "", ta
         box = _px_box(x1, y1, x2, y2, *size) if size else None
         if size and box is None:
             continue
-        d = (desc or label or "").strip()
+        d = (desc or label or tag or "").strip()
         # the id is a class noun (dog_1): the user's tag, else the detector's label, else a
         # short desc; an instruction for `new` ("Change the jacket to blue") makes a useless id
         name = tag.strip() or label or (desc if len(desc.split()) <= 3 else "")
