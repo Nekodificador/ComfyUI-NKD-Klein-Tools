@@ -4,7 +4,7 @@ build-backend = "flit_core.buildapi"
 
 [project]
 name = "comfyui-nkd-klein-tools"
-version = "1.13.4"
+version = "1.14.0"
 description = "NKD Klein Presampling and Postsampling nodes for Flux Klein workflows in ComfyUI"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -20,3 +20,4 @@ Repository = "https://github.com/Nekodificador/ComfyUI-NKD-Klein-Tools"
 [tool.comfy]
 PublisherId = "nekodificador"
 DisplayName = "NKD Klein Tools"
+Banner = "https://raw.githubusercontent.com/Nekodificador/ComfyUI-NKD-Klein-Tools/master/docs/banner.svg"
