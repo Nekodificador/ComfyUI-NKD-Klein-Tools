@@ -30,7 +30,6 @@ _log = logging.getLogger(__name__)
 _RULES = "nkd_klein_rules"
 _LAYOUT = "nkd_flux3_layout"
 _WRAP_KEY = "nkd_flux3_layout"
-_CACHE: dict = {}      # region biases, outside the rules (model_options get deep-copied)
 
 
 def reference_span(layout: dict, index: int) -> Optional[tuple[int, int]]:
@@ -42,10 +41,12 @@ def reference_span(layout: dict, index: int) -> Optional[tuple[int, int]]:
     return start, start + int(refs[index])
 
 
-def _region_bias(rule: dict, layout: dict, seq: int, span, device, dtype):
-    """[1,1,seq,seq] additive bias: canvas rows x this reference's key columns."""
-    key = (id(rule), seq, span, device, dtype)
-    add = _CACHE.get(key)
+def _region_bias(index: int, rule: dict, layout: dict, seq: int, span, device, dtype):
+    """[1,1,seq,seq] additive bias: canvas rows x this reference's key columns.
+    Kept in `layout`, which lives for one model call: every block shares it, no other run sees it."""
+    cache = layout.setdefault("region_bias", {})
+    key = (index, seq, span, device, dtype)
+    add = cache.get(key)
     if add is None:
         C = int(layout["canvas"])
         rv = rule["region_vec"]
@@ -54,9 +55,7 @@ def _region_bias(rule: dict, layout: dict, seq: int, span, device, dtype):
         add = torch.zeros((1, 1, seq, seq), device=device, dtype=dtype)
         col = rule["out_bias"] + (rule["in_bias"] - rule["out_bias"]) * rv.to(device, dtype)
         add[0, 0, :C, span[0]:span[1]] = col.unsqueeze(1)
-        if len(_CACHE) >= 8:
-            _CACHE.clear()
-        _CACHE[key] = add
+        cache[key] = add
     return add
 
 
@@ -67,7 +66,7 @@ def apply_rules(q, k, v, mask, rules, layout, options):
     if seq < int(layout["canvas"]) + sum(int(n) for n in layout["refs"]):
         return k, v, mask
     cloned = False
-    for rule in rules:
+    for index, rule in enumerate(rules):
         span = reference_span(layout, rule["ref"])
         if span is None:
             continue
@@ -78,7 +77,7 @@ def apply_rules(q, k, v, mask, rules, layout, options):
             k[:, span[0]:span[1]] *= scale
             v[:, span[0]:span[1]] *= scale
         if rule.get("region_vec") is not None:
-            add = _region_bias(rule, layout, seq, span, q.device, q.dtype)
+            add = _region_bias(index, rule, layout, seq, span, q.device, q.dtype)
             if add is None:
                 _log.warning("NKD Klein Reference Control: mask grid doesn't match the canvas — region skipped.")
             else:
