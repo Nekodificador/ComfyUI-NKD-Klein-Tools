@@ -96,7 +96,7 @@ These live on the Postsampling node and fine-tune how the regenerated area is co
 
 ### Other
 
-- **Pin Model** — keeps the model loaded in your graphics card so it doesn't reload between runs. Faster, but only turn it on if you have plenty of VRAM.
+- **Pin Model** — keeps the model loaded in your graphics card so it doesn't reload between runs. Faster, but only turn it on if you have plenty of VRAM. Only works when ComfyUI runs on your own computer.
 - **Bypass Reference** — turns off the model's ability to look at your reference image, so it behaves like a traditional image-to-image model instead. Leave it off in most cases.
 - **Transparent Background** *(Postsampling)* — hands you the result with the background knocked out as alpha, using the mask or the auto-detected region as the cutout. Without either, the image comes out normal.
 

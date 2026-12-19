@@ -21,6 +21,15 @@ def _probe(module_name: str) -> bool:
 _HAS_CV2 = _probe("cv2")
 
 
+def local_routes_enabled() -> bool:
+    """False on a shared or hosted server, where nodes must not manage the machine's memory."""
+    import os  # noqa: PLC0415
+    truthy = ("1", "true", "yes", "on")
+    if os.environ.get("COMFY_CLOUD", "").strip().lower() in truthy:
+        return False
+    return os.environ.get("NKD_LOCAL_ROUTES", "1").strip().lower() in truthy
+
+
 # ---------------------------------------------------------------------------
 # Image / mask resize
 # ---------------------------------------------------------------------------

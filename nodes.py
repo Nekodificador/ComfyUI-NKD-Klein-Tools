@@ -1,6 +1,8 @@
 from __future__ import annotations
 from typing import Optional
+import hashlib
 import logging
+import weakref
 import torch
 from comfy_api.latest import io
 from .box_prompt import _emit, bfl_rows, merge_elements, resolve_px, state_rows
@@ -20,6 +22,7 @@ from .helpers import (
     _reference_encode_size,
     _ref_previews,
     _is_flux3,
+    local_routes_enabled,
     _resolve_resolution,
     _round_vae,
     _megapixels_to_pixels,
@@ -99,7 +102,7 @@ class NKDKleinPresampling(io.ComfyNode):
                     tooltip=(
                         "Keeps the model in your graphics card so it doesn't reload "
                         "between runs. Faster, but only turn it on if you have plenty "
-                        "of VRAM."
+                        "of VRAM. Only works when ComfyUI runs on your own computer."
                     ),
                     display_name="Pin Model"),
 
@@ -336,8 +339,8 @@ class NKDKleinPresampling(io.ComfyNode):
         upsample_style: str = "Faithful",
     ) -> io.NodeOutput:
 
-        # 0. Pin model in VRAM if requested
-        if pin_model:
+        # 0. Pin model in VRAM if requested (your own machine only)
+        if pin_model and local_routes_enabled():
             from comfy import model_management
             model_management.load_models_gpu([model])
 
@@ -660,7 +663,8 @@ class NKDKleinPresampling(io.ComfyNode):
         return io.NodeOutput(model, pos, neg, latent, bundle, out_mask, ref_0_out, positive, ui=ui)
 
 
-_UPSAMPLE_CACHE: dict[str, str] = {}
+# One small memo per connected LLM; it goes away with the LLM.
+_UPSAMPLE_CACHE: weakref.WeakKeyDictionary = weakref.WeakKeyDictionary()
 
 
 def _upsample(clip, prompt: str, images: list, locked, canvas, faithful: bool = False) -> str:
@@ -668,17 +672,19 @@ def _upsample(clip, prompt: str, images: list, locked, canvas, faithful: bool = 
     Locked box rows go in as authoritative and are put back on the answer."""
     import comfy.utils
     # ponytail: tiny memo so model-side changes (a LoRA weight) don't re-run the LLM;
-    # ComfyUI's cache is per node, so Presampling re-executes whole. Grows to 8 entries.
-    sigs = [(tuple(im.shape), round(float(im.float().sum()), 3)) for im in images]
-    cache_key = _ups.cache_key(prompt, sigs, locked, canvas, faithful)
-    if cache_key in _UPSAMPLE_CACHE:
-        return _UPSAMPLE_CACHE[cache_key]
-    key, text = _ups.request(prompt, len(images), locked, canvas, faithful)
+    # ComfyUI's cache is per node, so Presampling re-executes whole. Grows to 8 entries per LLM.
     imgs = []
     for im in images:
         w, h = _ups.reference_size(im.shape[2], im.shape[1], len(images))
         im = comfy.utils.common_upscale(im[:1, :, :, :3].movedim(-1, 1), w, h, "lanczos", "disabled").movedim(1, -1)
         imgs.append(im.clamp(0, 1))
+    # Exactly the pixels the LLM reads, so any visible difference misses.
+    sigs = [(tuple(im.shape), hashlib.sha256(im.float().contiguous().cpu().numpy()).hexdigest()) for im in imgs]
+    cache_key = _ups.cache_key(prompt, sigs, locked, canvas, faithful)
+    memo = _UPSAMPLE_CACHE.setdefault(clip, {})
+    if cache_key in memo:
+        return memo[cache_key]
+    key, text = _ups.request(prompt, len(images), locked, canvas, faithful)
     tokens = clip.tokenize(text, images=imgs, system_prompt=_ups.system_prompt(key, faithful), thinking=False, min_length=1)
     ids = clip.generate(tokens, do_sample=False, max_length=_ups.MAX_TOKENS, top_k=20, top_p=0.95,
                         presence_penalty=_ups.PRESENCE_PENALTY["i2i" if images else "t2i"])
@@ -686,10 +692,10 @@ def _upsample(clip, prompt: str, images: list, locked, canvas, faithful: bool = 
     if not answer:
         raise RuntimeError("NKD Klein Presampling: the upsampler returned an empty prompt")
     out = _ups.reconcile(answer, locked) if locked else answer
-    logging.getLogger(__name__).info("NKD Klein Presampling: upsampled prompt (%s): %s", key, out)
-    if len(_UPSAMPLE_CACHE) >= 8:
-        _UPSAMPLE_CACHE.pop(next(iter(_UPSAMPLE_CACHE)))
-    _UPSAMPLE_CACHE[cache_key] = out
+    logging.getLogger(__name__).debug("NKD Klein Presampling: upsampled prompt (%s): %s", key, out)
+    if len(memo) >= 8:
+        memo.pop(next(iter(memo)))
+    memo[cache_key] = out
     return out
 
 

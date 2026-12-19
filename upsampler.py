@@ -173,6 +173,7 @@ def cache_key(prompt: str, image_sigs, locked, canvas, faithful: bool = False) -
 
     ComfyUI's cache is per node, so anything coming in through MODEL (a LoRA weight,
     for instance) re-runs Presampling whole. This lets the LLM call sit out those runs.
-    `image_sigs` is one cheap signature per reference, computed by the caller.
+    `image_sigs` is one signature per reference, computed by the caller, which also keeps
+    one memo per LLM.
     """
     return json.dumps([prompt, list(image_sigs), locked, list(canvas), faithful], ensure_ascii=False, sort_keys=True)
