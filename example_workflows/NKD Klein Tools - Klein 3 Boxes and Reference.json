@@ -1,0 +1,1697 @@
+{
+  "id": "3e485c23-b136-4220-9863-4774e12038f5",
+  "revision": 0,
+  "last_node_id": 16,
+  "last_link_id": 19,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        -460,
+        0
+      ],
+      "size": [
+        420,
+        560
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Read me",
+      "widgets_values": [
+        "# Add something in one spot, with no drawing\n\nThe first image is a sketch to redraw, with a red kite added in the sky. The second one only lends its colors.\n\n- **Box Detections** turns a mask into a box Klein 3 understands. With *new* it adds what `desc` says. Connect a detector's mask and pick *remove* or *keep* to work on what it found.\n- The name in `tag` is how you call it in the prompt: `kite` gives `<kite_1>`.\n- **Reference Control** turns one image up or down. Here the second image is at half strength. Connect a mask and Presampling's latent to limit it to one area.\n\n## Models\n\n- [flux3-image-klein-int8-convrot.safetensors](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/diffusion_models/flux3-image-klein-int8-convrot.safetensors) in `models/diffusion_models`\n- [qwen3vl_4b_int8_convrot.safetensors](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors) in `models/text_encoders`\n- [flux2-vae.safetensors](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/vae/flux2-vae.safetensors) in `models/vae`"
+      ],
+      "widgets_values_named": {
+        "text": "# Add something in one spot, with no drawing\n\nThe first image is a sketch to redraw, with a red kite added in the sky. The second one only lends its colors.\n\n- **Box Detections** turns a mask into a box Klein 3 understands. With *new* it adds what `desc` says. Connect a detector's mask and pick *remove* or *keep* to work on what it found.\n- The name in `tag` is how you call it in the prompt: `kite` gives `<kite_1>`.\n- **Reference Control** turns one image up or down. Here the second image is at half strength. Connect a mask and Presampling's latent to limit it to one area.\n\n## Models\n\n- [flux3-image-klein-int8-convrot.safetensors](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/diffusion_models/flux3-image-klein-int8-convrot.safetensors) in `models/diffusion_models`\n- [qwen3vl_4b_int8_convrot.safetensors](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors) in `models/text_encoders`\n- [flux2-vae.safetensors](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/vae/flux2-vae.safetensors) in `models/vae`"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 2,
+      "type": "UNETLoader",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        360,
+        90
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "UNETLoader",
+        "models": [
+          {
+            "name": "flux3-image-klein-int8-convrot.safetensors",
+            "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/diffusion_models/flux3-image-klein-int8-convrot.safetensors",
+            "directory": "diffusion_models"
+          }
+        ]
+      },
+      "inputs": [
+        {
+          "localized_name": "nombre_de_unet",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "tipo_dato_peso",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODELO",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "widgets_values": [
+        "flux3-image-klein-int8-convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "flux3-image-klein-int8-convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [
+        0,
+        150
+      ],
+      "size": [
+        360,
+        120
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "name": "qwen3vl_4b_int8_convrot.safetensors",
+            "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors",
+            "directory": "text_encoders"
+          }
+        ]
+      },
+      "inputs": [
+        {
+          "localized_name": "nombre_de_clip",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "tipo",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "dispositivo",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen3vl_4b_int8_convrot.safetensors",
+        "flux3",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
+        "type": "flux3",
+        "device": "default"
+      }
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        0,
+        330
+      ],
+      "size": [
+        360,
+        70
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "flux2-vae.safetensors",
+            "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/vae/flux2-vae.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "inputs": [
+        {
+          "localized_name": "nombre_de_vae",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            6,
+            16
+          ]
+        }
+      ],
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "flux2-vae.safetensors"
+      }
+    },
+    {
+      "id": 5,
+      "type": "LoadImage",
+      "pos": [
+        0,
+        480
+      ],
+      "size": [
+        300,
+        340
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [
+        {
+          "localized_name": "imagen",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGEN",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            7
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "Image to edit",
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 6,
+      "type": "LoadImage",
+      "pos": [
+        0,
+        880
+      ],
+      "size": [
+        300,
+        340
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [
+        {
+          "localized_name": "imagen",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGEN",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            8
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "Second image",
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 7,
+      "type": "SolidMask",
+      "pos": [
+        0,
+        1300
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [
+        {
+          "localized_name": "valor",
+          "name": "value",
+          "type": "FLOAT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "ancho",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "alto",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Canvas size",
+      "widgets_values": [
+        0,
+        1024,
+        1024
+      ],
+      "widgets_values_named": {
+        "value": 0,
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    {
+      "id": 8,
+      "type": "SolidMask",
+      "pos": [
+        0,
+        1460
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [
+        {
+          "localized_name": "valor",
+          "name": "value",
+          "type": "FLOAT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "ancho",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "alto",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "Zone size",
+      "widgets_values": [
+        1,
+        150,
+        130
+      ],
+      "widgets_values_named": {
+        "value": 1,
+        "width": 150,
+        "height": 130
+      }
+    },
+    {
+      "id": 9,
+      "type": "MaskComposite",
+      "pos": [
+        320,
+        1300
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "localized_name": "destino",
+          "name": "destination",
+          "type": "MASK",
+          "link": 1
+        },
+        {
+          "localized_name": "fuente",
+          "name": "source",
+          "type": "MASK",
+          "link": 2
+        },
+        {
+          "localized_name": "x",
+          "name": "x",
+          "type": "INT",
+          "widget": {
+            "name": "x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "y",
+          "name": "y",
+          "type": "INT",
+          "widget": {
+            "name": "y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "operación",
+          "name": "operation",
+          "type": "COMBO",
+          "widget": {
+            "name": "operation"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "Zone position",
+      "widgets_values": [
+        440,
+        20,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 440,
+        "y": 20,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 10,
+      "type": "NKDKleinBoxDetections",
+      "pos": [
+        420,
+        980
+      ],
+      "size": [
+        360,
+        260
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "NKDKleinBoxDetections"
+      },
+      "inputs": [
+        {
+          "localized_name": "detections",
+          "name": "detections",
+          "type": "MASK,BOUNDING_BOX,SEGS",
+          "link": 3
+        },
+        {
+          "localized_name": "action",
+          "name": "action",
+          "type": "COMBO",
+          "widget": {
+            "name": "action"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "tag",
+          "name": "tag",
+          "type": "STRING",
+          "widget": {
+            "name": "tag"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "desc",
+          "name": "desc",
+          "type": "STRING",
+          "widget": {
+            "name": "desc"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "boxes",
+          "name": "boxes",
+          "shape": 7,
+          "type": "NKD_KLEIN_BOXES",
+          "link": null
+        },
+        {
+          "localized_name": "reference",
+          "name": "reference",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "reference"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "boxes",
+          "name": "boxes",
+          "type": "NKD_KLEIN_BOXES",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "widgets_values": [
+        "new",
+        "kite",
+        "A small red kite flying in the sky",
+        0,
+        ""
+      ],
+      "widgets_values_named": {
+        "action": "new",
+        "tag": "kite",
+        "desc": "A small red kite flying in the sky",
+        "reference": 0,
+        "nkd_preview": ""
+      }
+    },
+    {
+      "id": 11,
+      "type": "NKDKleinPresampling",
+      "pos": [
+        880,
+        0
+      ],
+      "size": [
+        420,
+        820
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "NKDKleinPresampling",
+        "nkdSchema": 2
+      },
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        },
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 5
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 6
+        },
+        {
+          "localized_name": "Model",
+          "name": "model_family",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_family"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "STRING",
+          "widget": {
+            "name": "positive"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "STRING",
+          "widget": {
+            "name": "negative"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "boxes_json",
+          "name": "boxes_json",
+          "type": "STRING",
+          "widget": {
+            "name": "boxes_json"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Pin Model",
+          "name": "pin_model",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "pin_model"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Resize",
+          "name": "resize",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "resize"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Aspect Ratio",
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Megapixels",
+          "name": "megapixels",
+          "type": "FLOAT",
+          "widget": {
+            "name": "megapixels"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Custom Width",
+          "name": "custom_width",
+          "type": "INT",
+          "widget": {
+            "name": "custom_width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Custom Height",
+          "name": "custom_height",
+          "type": "INT",
+          "widget": {
+            "name": "custom_height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Image Fit",
+          "name": "image_fit",
+          "type": "COMBO",
+          "widget": {
+            "name": "image_fit"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Outpaint Fill",
+          "name": "outpaint_fill",
+          "type": "COMBO",
+          "widget": {
+            "name": "outpaint_fill"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Slide",
+          "name": "slide",
+          "type": "FLOAT",
+          "widget": {
+            "name": "slide"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Bypass Reference",
+          "name": "bypass_reference",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "bypass_reference"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Reference Strength",
+          "name": "reference_strength",
+          "type": "INT",
+          "widget": {
+            "name": "reference_strength"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Mask Expand",
+          "name": "mask_expand",
+          "type": "INT",
+          "widget": {
+            "name": "mask_expand"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Mask Blur",
+          "name": "mask_blur",
+          "type": "INT",
+          "widget": {
+            "name": "mask_blur"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Inpaint Blend",
+          "name": "inpaint_blend",
+          "type": "FLOAT",
+          "widget": {
+            "name": "inpaint_blend"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Use Detailing",
+          "name": "use_detailing",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "use_detailing"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Detail Padding",
+          "name": "detail_padding",
+          "type": "INT",
+          "widget": {
+            "name": "detail_padding"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Upsample Prompt",
+          "name": "upsample_prompt",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "upsample_prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Upsample Style",
+          "name": "upsample_style",
+          "type": "COMBO",
+          "widget": {
+            "name": "upsample_style"
+          },
+          "link": null
+        },
+        {
+          "name": "ref_images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "localized_name": "ref_0",
+          "name": "ref_images.ref_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 7
+        },
+        {
+          "localized_name": "ref_1",
+          "name": "ref_images.ref_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 8
+        },
+        {
+          "localized_name": "ref_2",
+          "name": "ref_images.ref_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "localized_name": "boxes",
+          "name": "boxes",
+          "shape": 7,
+          "type": "NKD_KLEIN_BOXES",
+          "link": 9
+        },
+        {
+          "localized_name": "upsampler",
+          "name": "upsampler",
+          "shape": 7,
+          "type": "CLIP",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            10
+          ]
+        },
+        {
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            12
+          ]
+        },
+        {
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            13
+          ]
+        },
+        {
+          "localized_name": "latent",
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            14
+          ]
+        },
+        {
+          "localized_name": "bundle",
+          "name": "bundle",
+          "type": "NKD_KLEIN_BUNDLE",
+          "links": [
+            18
+          ]
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "localized_name": "ref_0",
+          "name": "ref_0",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "Klein 3",
+        "Turn the sketch in <ref_image_0> into a detailed illustration of a blonde girl with big fox ears and a pink dress, standing on a green hill. A small red kite <kite_1> flies in the sky above her. Use the colors of <ref_image_1>.",
+        "",
+        "",
+        false,
+        true,
+        "As Reference",
+        1,
+        1024,
+        1024,
+        "Native",
+        "Gray",
+        0.5,
+        false,
+        0,
+        20,
+        10,
+        1,
+        false,
+        50,
+        true,
+        "Faithful",
+        ""
+      ],
+      "widgets_values_named": {
+        "model_family": "Klein 3",
+        "positive": "Turn the sketch in <ref_image_0> into a detailed illustration of a blonde girl with big fox ears and a pink dress, standing on a green hill. A small red kite <kite_1> flies in the sky above her. Use the colors of <ref_image_1>.",
+        "negative": "",
+        "boxes_json": "",
+        "pin_model": false,
+        "resize": true,
+        "aspect_ratio": "As Reference",
+        "megapixels": 1,
+        "custom_width": 1024,
+        "custom_height": 1024,
+        "image_fit": "Native",
+        "outpaint_fill": "Gray",
+        "slide": 0.5,
+        "bypass_reference": false,
+        "reference_strength": 0,
+        "mask_expand": 20,
+        "mask_blur": 10,
+        "inpaint_blend": 1,
+        "use_detailing": false,
+        "detail_padding": 50,
+        "upsample_prompt": true,
+        "upsample_style": "Faithful",
+        "nkd_resolution": ""
+      }
+    },
+    {
+      "id": 12,
+      "type": "NKDKleinReferenceControl",
+      "pos": [
+        1360,
+        0
+      ],
+      "size": [
+        249.4419921875,
+        142
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "NKDKleinReferenceControl",
+        "nkdSchema": 1
+      },
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 10
+        },
+        {
+          "localized_name": "reference_index",
+          "name": "reference_index",
+          "type": "INT",
+          "widget": {
+            "name": "reference_index"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Strength",
+          "name": "weight",
+          "type": "FLOAT",
+          "widget": {
+            "name": "weight"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "region_weight",
+          "name": "region_weight",
+          "type": "FLOAT",
+          "widget": {
+            "name": "region_weight"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "outside_suppression",
+          "name": "outside_suppression",
+          "type": "FLOAT",
+          "widget": {
+            "name": "outside_suppression"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "region_hardness",
+          "name": "region_hardness",
+          "type": "FLOAT",
+          "widget": {
+            "name": "region_hardness"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "schedule",
+          "name": "schedule",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "localized_name": "latent",
+          "name": "latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            11
+          ]
+        },
+        {
+          "localized_name": "latent",
+          "name": "latent",
+          "type": "LATENT",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        1,
+        0.5,
+        1,
+        1,
+        0
+      ],
+      "widgets_values_named": {
+        "reference_index": 1,
+        "weight": 0.5,
+        "region_weight": 1,
+        "outside_suppression": 1,
+        "region_hardness": 0
+      }
+    },
+    {
+      "id": 13,
+      "type": "KSampler",
+      "pos": [
+        1740,
+        0
+      ],
+      "size": [
+        308.15234375,
+        262
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "inputs": [
+        {
+          "localized_name": "modelo",
+          "name": "model",
+          "type": "MODEL",
+          "link": 11
+        },
+        {
+          "localized_name": "semilla",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "pasos",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "nombre_del_muestreador",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "programador",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "positivo",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 12
+        },
+        {
+          "localized_name": "negativo",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 13
+        },
+        {
+          "localized_name": "imagen_latente",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 14
+        },
+        {
+          "localized_name": "reducción_de_ruido",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENTE",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "widgets_values": [
+        1,
+        "fixed",
+        16,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 1,
+        "control_after_generate": "fixed",
+        "steps": 16,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 14,
+      "type": "VAEDecode",
+      "pos": [
+        1740,
+        540
+      ],
+      "size": [
+        169.8580078125,
+        46
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "localized_name": "muestras",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 15
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGEN",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "type": "NKDKleinPostsampling",
+      "pos": [
+        2060,
+        0
+      ],
+      "size": [
+        243.822265625,
+        174
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "NKDKleinPostsampling",
+        "nkdSchema": 1
+      },
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 17
+        },
+        {
+          "localized_name": "bundle",
+          "name": "bundle",
+          "type": "NKD_KLEIN_BUNDLE",
+          "link": 18
+        },
+        {
+          "localized_name": "Uncrop Feather",
+          "name": "uncrop_feather",
+          "type": "INT",
+          "widget": {
+            "name": "uncrop_feather"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Match Original Colors",
+          "name": "match_original_colors",
+          "type": "FLOAT",
+          "widget": {
+            "name": "match_original_colors"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Seamless Edges",
+          "name": "seamless_edges",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "seamless_edges"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Auto-Detect Edit Region",
+          "name": "auto_detect_edit_region",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "auto_detect_edit_region"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Edge Softness",
+          "name": "edge_softness",
+          "type": "FLOAT",
+          "widget": {
+            "name": "edge_softness"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Region Padding",
+          "name": "region_padding",
+          "type": "FLOAT",
+          "widget": {
+            "name": "region_padding"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Fill Inner Gaps",
+          "name": "fill_inner_gaps",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "fill_inner_gaps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Remove Specks",
+          "name": "remove_specks",
+          "type": "FLOAT",
+          "widget": {
+            "name": "remove_specks"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Extend To Borders",
+          "name": "extend_to_borders",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "extend_to_borders"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Transparent Background",
+          "name": "transparent_background",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "transparent_background"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            19
+          ]
+        },
+        {
+          "localized_name": "debug_difference",
+          "name": "debug_difference",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        10,
+        0,
+        false,
+        false,
+        2,
+        0,
+        false,
+        0.1,
+        true,
+        false
+      ],
+      "widgets_values_named": {
+        "uncrop_feather": 10,
+        "match_original_colors": 0,
+        "seamless_edges": false,
+        "auto_detect_edit_region": false,
+        "edge_softness": 2,
+        "region_padding": 0,
+        "fill_inner_gaps": false,
+        "remove_specks": 0.1,
+        "extend_to_borders": true,
+        "transparent_background": false
+      }
+    },
+    {
+      "id": 16,
+      "type": "SaveImage",
+      "pos": [
+        2500,
+        0
+      ],
+      "size": [
+        420,
+        480
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "localized_name": "imágenes",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 19
+        },
+        {
+          "localized_name": "prefijo_de_archivo",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "NKD_Klein3_Boxes"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "NKD_Klein3_Boxes"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      7,
+      0,
+      9,
+      0,
+      "MASK"
+    ],
+    [
+      2,
+      8,
+      0,
+      9,
+      1,
+      "MASK"
+    ],
+    [
+      3,
+      9,
+      0,
+      10,
+      0,
+      "MASK"
+    ],
+    [
+      4,
+      2,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      3,
+      0,
+      11,
+      1,
+      "CLIP"
+    ],
+    [
+      6,
+      4,
+      0,
+      11,
+      2,
+      "VAE"
+    ],
+    [
+      7,
+      5,
+      0,
+      11,
+      26,
+      "IMAGE"
+    ],
+    [
+      8,
+      6,
+      0,
+      11,
+      27,
+      "IMAGE"
+    ],
+    [
+      9,
+      10,
+      0,
+      11,
+      30,
+      "NKD_KLEIN_BOXES"
+    ],
+    [
+      10,
+      11,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      11,
+      12,
+      0,
+      13,
+      0,
+      "MODEL"
+    ],
+    [
+      12,
+      11,
+      1,
+      13,
+      6,
+      "CONDITIONING"
+    ],
+    [
+      13,
+      11,
+      2,
+      13,
+      7,
+      "CONDITIONING"
+    ],
+    [
+      14,
+      11,
+      3,
+      13,
+      8,
+      "LATENT"
+    ],
+    [
+      15,
+      13,
+      0,
+      14,
+      0,
+      "LATENT"
+    ],
+    [
+      16,
+      4,
+      0,
+      14,
+      1,
+      "VAE"
+    ],
+    [
+      17,
+      14,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      11,
+      4,
+      15,
+      1,
+      "NKD_KLEIN_BUNDLE"
+    ],
+    [
+      19,
+      15,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

@@ -526,13 +526,13 @@
         "previewExposures": []
       },
       "widgets_values": [
-        "FLUX2\\flux3-image-klein-int8-convrot.safetensors",
+        "flux3-image-klein-int8-convrot.safetensors",
         "qwen3vl_4b_int8_convrot.safetensors",
         "flux2-vae.safetensors",
         "qwen3.5_9b_flux3_prompt_upsampler_int8_convrot.safetensors"
       ],
       "widgets_values_named": {
-        "unet_name": "FLUX2\\flux3-image-klein-int8-convrot.safetensors",
+        "unet_name": "flux3-image-klein-int8-convrot.safetensors",
         "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
         "vae_name": "flux2-vae.safetensors",
         "clip_name_1": "qwen3.5_9b_flux3_prompt_upsampler_int8_convrot.safetensors"
@@ -1171,18 +1171,18 @@
               "secondTabWidth": 65,
               "models": [
                 {
-                  "name": "flux-2-klein-base-9b-fp8.safetensors",
-                  "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9b-fp8/resolve/main/flux-2-klein-base-9b-fp8.safetensors",
+                  "name": "flux3-image-klein-int8-convrot.safetensors",
+                  "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/diffusion_models/flux3-image-klein-int8-convrot.safetensors",
                   "directory": "diffusion_models"
                 }
               ]
             },
             "widgets_values": [
-              "FLUX2\\flux-2-klein-9b-fp8.safetensors",
+              "flux3-image-klein-int8-convrot.safetensors",
               "default"
             ],
             "widgets_values_named": {
-              "unet_name": "FLUX2\\flux-2-klein-9b-fp8.safetensors",
+              "unet_name": "flux3-image-klein-int8-convrot.safetensors",
               "weight_dtype": "default"
             },
             "color": "#130d2b",
@@ -1243,19 +1243,19 @@
               "secondTabWidth": 65,
               "models": [
                 {
-                  "name": "qwen_3_8b_fp8mixed.safetensors",
-                  "url": "https://huggingface.co/Comfy-Org/flux2-klein-9B/resolve/main/split_files/text_encoders/qwen_3_8b_fp8mixed.safetensors",
+                  "name": "qwen3vl_4b_int8_convrot.safetensors",
+                  "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors",
                   "directory": "text_encoders"
                 }
               ]
             },
             "widgets_values": [
-              "qwen_3_8b_fp8mixed.safetensors",
+              "qwen3vl_4b_int8_convrot.safetensors",
               "flux3",
               "default"
             ],
             "widgets_values_named": {
-              "clip_name": "qwen_3_8b_fp8mixed.safetensors",
+              "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
               "type": "flux3",
               "device": "default"
             },
@@ -1318,16 +1318,16 @@
               "models": [
                 {
                   "name": "flux2-vae.safetensors",
-                  "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors",
+                  "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/vae/flux2-vae.safetensors",
                   "directory": "vae"
                 }
               ]
             },
             "widgets_values": [
-              "full_encoder_small_decoder.safetensors"
+              "flux2-vae.safetensors"
             ],
             "widgets_values_named": {
-              "vae_name": "full_encoder_small_decoder.safetensors"
+              "vae_name": "flux2-vae.safetensors"
             },
             "color": "#130d2b",
             "bgcolor": "#121b26"
@@ -1387,19 +1387,19 @@
               "secondTabWidth": 65,
               "models": [
                 {
-                  "name": "qwen_3_8b_fp8mixed.safetensors",
-                  "url": "https://huggingface.co/Comfy-Org/flux2-klein-9B/resolve/main/split_files/text_encoders/qwen_3_8b_fp8mixed.safetensors",
+                  "name": "qwen3.5_9b_flux3_prompt_upsampler_int8_convrot.safetensors",
+                  "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3.5_9b_flux3_prompt_upsampler_int8_convrot.safetensors",
                   "directory": "text_encoders"
                 }
               ]
             },
             "widgets_values": [
-              "qwen_3_8b_fp8mixed.safetensors",
+              "qwen3.5_9b_flux3_prompt_upsampler_int8_convrot.safetensors",
               "flux3",
               "default"
             ],
             "widgets_values_named": {
-              "clip_name": "qwen_3_8b_fp8mixed.safetensors",
+              "clip_name": "qwen3.5_9b_flux3_prompt_upsampler_int8_convrot.safetensors",
               "type": "flux3",
               "device": "default"
             },

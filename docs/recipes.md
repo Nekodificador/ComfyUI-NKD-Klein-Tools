@@ -56,9 +56,15 @@ Settings that work, and how the graph goes together.
 
 ---
 
-## Example workflow
+## Example workflows
 
-A ready-to-use workflow is bundled in [`example_workflows/`](../example_workflows/). Drag `NKD Klein Tools.json` straight into ComfyUI to load it, or check the preview image first.
+Ready-to-use workflows are bundled in [`example_workflows/`](../example_workflows/). Drag one straight into ComfyUI to load it.
+
+- `NKD Klein Tools.json`: the main workflow for Klein 2. Check the preview image first. Also uses NKD Popup Preview and KJNodes.
+- `NKD Klein Tools - Klein 3 Distilled.json`: Klein 3 with the prompt upsampler. Also uses NKD Popup Preview, NKD Notes and RES4LYF.
+- `NKD Klein Tools - Klein 2 References.json`: put a second image in one spot and turn the first one down.
+- `NKD Klein Tools - Klein 3 Boxes and Reference.json`: add something in one spot from a mask, and use a second image at half strength.
+- `NKD Klein Tools - Prompts and Boxes.json`: see what the prompt and box nodes write. No model needed.
 
 ---
 

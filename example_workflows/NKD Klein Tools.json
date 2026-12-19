@@ -662,10 +662,17 @@
           "widget_ue_connectable": {},
           "input_ue_unconnectable": {},
           "version": "7.8"
-        }
+        },
+        "models": [
+          {
+            "name": "NKD_klein_9B_focal_lenght_slider_V1.safetensors",
+            "url": "https://huggingface.co/Nekodificador/NKD_Klein_9B_Focal_Lenght_Slider_V1/resolve/main/NKD_klein_9B_focal_lenght_slider_V1.safetensors",
+            "directory": "loras"
+          }
+        ]
       },
       "widgets_values": [
-        "flux klein\\sliders\\NKD_klein_9B_focal_lenght_slider_V1.safetensors",
+        "NKD_klein_9B_focal_lenght_slider_V1.safetensors",
         -3
       ],
       "color": "#590c48",
@@ -845,7 +852,7 @@
         }
       },
       "widgets_values": [
-        "flux klein\\sliders\\klein_haze_slider_copy_000000120.safetensors",
+        "klein_haze_slider_copy_000000120.safetensors",
         1.5
       ],
       "color": "#590c48",
@@ -892,7 +899,7 @@
         }
       },
       "widgets_values": [
-        "flux klein\\sliders\\clothes.safetensors",
+        "clothes.safetensors",
         -2
       ],
       "color": "#590c48",
@@ -939,7 +946,7 @@
         }
       },
       "widgets_values": [
-        "flux klein\\sliders\\lighting.safetensors",
+        "lighting.safetensors",
         -2
       ],
       "color": "#590c48",
@@ -1256,7 +1263,7 @@
         }
       },
       "widgets_values": [
-        "# Downloads\n\n## Model Links\n\n**Diffusion Models**\n\n- [flux-2-klein-9b-fp8.safetensors](https://huggingface.co/black-forest-labs/FLUX.2-klein-9B/tree/main)\n\n**Text encoders**\n\n- [qwen_3_8b_fp8mixed.safetensors](https://huggingface.co/Comfy-Org/flux2-klein-9B/resolve/main/split_files/text_encoders/qwen_3_8b_fp8mixed.safetensors)\n\n**Vae**\n\n- [flux2-vae.safetensors](https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors)\n\n\n## Model Storage Location\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 diffusion_models/\n│   │      └── flux-2-klein-9b-fp8.safetensors\n│   ├── 📂 text_encoders/\n│   │      └── qwen_3_8b_fp8mixed.safetensors\n│   └── 📂 vae/\n│          └── flux2-vae.safetensors\n```"
+        "# Downloads\n\n## Model Links\n\n**Diffusion Models**\n\n- [flux-2-klein-9b-fp8.safetensors](https://huggingface.co/black-forest-labs/FLUX.2-klein-9b-fp8/resolve/main/flux-2-klein-9b-fp8.safetensors)\n\n**Text encoders**\n\n- [qwen_3_8b_fp8mixed.safetensors](https://huggingface.co/Comfy-Org/flux2-klein-9B/resolve/main/split_files/text_encoders/qwen_3_8b_fp8mixed.safetensors)\n\n**Vae**\n\n- [flux2-vae.safetensors](https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors)\n\n\n## Model Storage Location\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 diffusion_models/\n│   │      └── flux-2-klein-9b-fp8.safetensors\n│   ├── 📂 text_encoders/\n│   │      └── qwen_3_8b_fp8mixed.safetensors\n│   └── 📂 vae/\n│          └── flux2-vae.safetensors\n```"
       ],
       "color": "#432",
       "bgcolor": "#653"
@@ -1654,8 +1661,8 @@
               },
               "models": [
                 {
-                  "name": "flux-2-klein-base-9b-fp8.safetensors",
-                  "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9b-fp8/resolve/main/flux-2-klein-base-9b-fp8.safetensors",
+                  "name": "flux-2-klein-9b-fp8.safetensors",
+                  "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-9b-fp8/resolve/main/flux-2-klein-9b-fp8.safetensors",
                   "directory": "diffusion_models"
                 }
               ],
@@ -1668,7 +1675,7 @@
               "secondTabWidth": 65
             },
             "widgets_values": [
-              "FLUX2\\flux-2-klein-9b-fp8.safetensors",
+              "flux-2-klein-9b-fp8.safetensors",
               "default"
             ],
             "color": "#130d2b",

@@ -1,0 +1,1021 @@
+{
+  "id": "1574129b-64d0-4e5d-8e39-a5f9a83ba563",
+  "revision": 0,
+  "last_node_id": 13,
+  "last_link_id": 9,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        -460,
+        0
+      ],
+      "size": [
+        420,
+        360
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "Read me",
+      "widgets_values": [
+        "# Prompts and boxes\n\nNo model needed: run it to see what each node writes.\n\n- **Prompt Builder**: your words plus the look you pick from the menus. Connect `prompt` to Presampling's `positive`.\n- **Box Prompt** (Klein 3): one line per thing to add, move, keep or remove. Connect `prompt` to Presampling's `positive`.\n- **Box Detections** (Klein 3): turns masks into boxes and shows the tags to use in your prompt. Each one adds to the one before. Connect the last one to Presampling's `boxes`."
+      ],
+      "widgets_values_named": {
+        "text": "# Prompts and boxes\n\nNo model needed: run it to see what each node writes.\n\n- **Prompt Builder**: your words plus the look you pick from the menus. Connect `prompt` to Presampling's `positive`.\n- **Box Prompt** (Klein 3): one line per thing to add, move, keep or remove. Connect `prompt` to Presampling's `positive`.\n- **Box Detections** (Klein 3): turns masks into boxes and shows the tags to use in your prompt. Each one adds to the one before. Connect the last one to Presampling's `boxes`."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 2,
+      "type": "NKDKleinPromptBuilder",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        400,
+        620
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "NKDKleinPromptBuilder",
+        "nkdSchema": 1
+      },
+      "inputs": [
+        {
+          "localized_name": "Prompt",
+          "name": "user_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "user_prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Format",
+          "name": "format",
+          "type": "COMBO",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Medium",
+          "name": "medium",
+          "type": "COMBO",
+          "widget": {
+            "name": "medium"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Style",
+          "name": "style",
+          "type": "COMBO",
+          "widget": {
+            "name": "style"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Lighting",
+          "name": "lighting",
+          "type": "COMBO",
+          "widget": {
+            "name": "lighting"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Camera Angle",
+          "name": "camera_angle",
+          "type": "COMBO",
+          "widget": {
+            "name": "camera_angle"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Lens / Shot",
+          "name": "lens_shot",
+          "type": "COMBO",
+          "widget": {
+            "name": "lens_shot"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Composition",
+          "name": "composition",
+          "type": "COMBO",
+          "widget": {
+            "name": "composition"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Mood",
+          "name": "mood",
+          "type": "COMBO",
+          "widget": {
+            "name": "mood"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Color Grade",
+          "name": "color_grade",
+          "type": "COMBO",
+          "widget": {
+            "name": "color_grade"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Extra",
+          "name": "extra",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "extra"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "widgets_values": [
+        "A red fox sitting on a mossy rock",
+        "natural",
+        "professional photography",
+        "—",
+        "soft golden-hour backlight",
+        "—",
+        "85mm portrait lens",
+        "—",
+        "—",
+        "Kodak Portra 400 color science",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "user_prompt": "A red fox sitting on a mossy rock",
+        "format": "natural",
+        "medium": "professional photography",
+        "style": "—",
+        "lighting": "soft golden-hour backlight",
+        "camera_angle": "—",
+        "lens_shot": "85mm portrait lens",
+        "composition": "—",
+        "mood": "—",
+        "color_grade": "Kodak Portra 400 color science",
+        "extra": "",
+        "nkd_preview": ""
+      }
+    },
+    {
+      "id": 3,
+      "type": "PreviewAny",
+      "pos": [
+        460,
+        0
+      ],
+      "size": [
+        420,
+        240
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "inputs": [
+        {
+          "localized_name": "fuente",
+          "name": "source",
+          "type": "*",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CADENA",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Prompt Builder result",
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 4,
+      "type": "NKDKleinBoxPrompt",
+      "pos": [
+        0,
+        700
+      ],
+      "size": [
+        400,
+        340
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "NKDKleinBoxPrompt",
+        "nkdSchema": 1
+      },
+      "inputs": [
+        {
+          "localized_name": "Caption",
+          "name": "caption",
+          "type": "STRING",
+          "widget": {
+            "name": "caption"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Elements",
+          "name": "elements",
+          "type": "STRING",
+          "widget": {
+            "name": "elements"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "widgets_values": [
+        "In <ref_image_0>, remove the cat <cat_1> and fill its place with the sofa behind it. Place a glossy red apple <apple_1> on the table.",
+        "cat_1 from 0: A tabby cat. | [265,40,855,400] -> remove\napple_1: A glossy red apple. | [600,560,760,700]"
+      ],
+      "widgets_values_named": {
+        "caption": "In <ref_image_0>, remove the cat <cat_1> and fill its place with the sofa behind it. Place a glossy red apple <apple_1> on the table.",
+        "elements": "cat_1 from 0: A tabby cat. | [265,40,855,400] -> remove\napple_1: A glossy red apple. | [600,560,760,700]"
+      }
+    },
+    {
+      "id": 5,
+      "type": "PreviewAny",
+      "pos": [
+        460,
+        700
+      ],
+      "size": [
+        420,
+        300
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "inputs": [
+        {
+          "localized_name": "fuente",
+          "name": "source",
+          "type": "*",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CADENA",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Box Prompt result",
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 6,
+      "type": "SolidMask",
+      "pos": [
+        960,
+        0
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [
+        {
+          "localized_name": "valor",
+          "name": "value",
+          "type": "FLOAT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "ancho",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "alto",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "Canvas size",
+      "widgets_values": [
+        0,
+        1024,
+        1024
+      ],
+      "widgets_values_named": {
+        "value": 0,
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    {
+      "id": 7,
+      "type": "SolidMask",
+      "pos": [
+        960,
+        160
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [
+        {
+          "localized_name": "valor",
+          "name": "value",
+          "type": "FLOAT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "ancho",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "alto",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "Zone size",
+      "widgets_values": [
+        1,
+        220,
+        300
+      ],
+      "widgets_values_named": {
+        "value": 1,
+        "width": 220,
+        "height": 300
+      }
+    },
+    {
+      "id": 8,
+      "type": "MaskComposite",
+      "pos": [
+        1280,
+        0
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "localized_name": "destino",
+          "name": "destination",
+          "type": "MASK",
+          "link": 3
+        },
+        {
+          "localized_name": "fuente",
+          "name": "source",
+          "type": "MASK",
+          "link": 4
+        },
+        {
+          "localized_name": "x",
+          "name": "x",
+          "type": "INT",
+          "widget": {
+            "name": "x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "y",
+          "name": "y",
+          "type": "INT",
+          "widget": {
+            "name": "y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "operación",
+          "name": "operation",
+          "type": "COMBO",
+          "widget": {
+            "name": "operation"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "Zone position",
+      "widgets_values": [
+        80,
+        500,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 80,
+        "y": 500,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 9,
+      "type": "SolidMask",
+      "pos": [
+        960,
+        420
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [
+        {
+          "localized_name": "valor",
+          "name": "value",
+          "type": "FLOAT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "ancho",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "alto",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "Canvas size",
+      "widgets_values": [
+        0,
+        1024,
+        1024
+      ],
+      "widgets_values_named": {
+        "value": 0,
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    {
+      "id": 10,
+      "type": "SolidMask",
+      "pos": [
+        960,
+        580
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [
+        {
+          "localized_name": "valor",
+          "name": "value",
+          "type": "FLOAT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "ancho",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "alto",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "Zone size",
+      "widgets_values": [
+        1,
+        260,
+        600
+      ],
+      "widgets_values_named": {
+        "value": 1,
+        "width": 260,
+        "height": 600
+      }
+    },
+    {
+      "id": 11,
+      "type": "MaskComposite",
+      "pos": [
+        1280,
+        420
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "localized_name": "destino",
+          "name": "destination",
+          "type": "MASK",
+          "link": 5
+        },
+        {
+          "localized_name": "fuente",
+          "name": "source",
+          "type": "MASK",
+          "link": 6
+        },
+        {
+          "localized_name": "x",
+          "name": "x",
+          "type": "INT",
+          "widget": {
+            "name": "x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "y",
+          "name": "y",
+          "type": "INT",
+          "widget": {
+            "name": "y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "operación",
+          "name": "operation",
+          "type": "COMBO",
+          "widget": {
+            "name": "operation"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "Zone position",
+      "widgets_values": [
+        600,
+        300,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 600,
+        "y": 300,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 12,
+      "type": "NKDKleinBoxDetections",
+      "pos": [
+        1640,
+        0
+      ],
+      "size": [
+        380,
+        300
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "NKDKleinBoxDetections"
+      },
+      "inputs": [
+        {
+          "localized_name": "detections",
+          "name": "detections",
+          "type": "MASK,BOUNDING_BOX,SEGS",
+          "link": 7
+        },
+        {
+          "localized_name": "action",
+          "name": "action",
+          "type": "COMBO",
+          "widget": {
+            "name": "action"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "tag",
+          "name": "tag",
+          "type": "STRING",
+          "widget": {
+            "name": "tag"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "desc",
+          "name": "desc",
+          "type": "STRING",
+          "widget": {
+            "name": "desc"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "boxes",
+          "name": "boxes",
+          "shape": 7,
+          "type": "NKD_KLEIN_BOXES",
+          "link": null
+        },
+        {
+          "localized_name": "reference",
+          "name": "reference",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "reference"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "boxes",
+          "name": "boxes",
+          "type": "NKD_KLEIN_BOXES",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "widgets_values": [
+        "remove",
+        "dog",
+        "A brown dog",
+        0,
+        ""
+      ],
+      "widgets_values_named": {
+        "action": "remove",
+        "tag": "dog",
+        "desc": "A brown dog",
+        "reference": 0,
+        "nkd_preview": ""
+      }
+    },
+    {
+      "id": 13,
+      "type": "NKDKleinBoxDetections",
+      "pos": [
+        1640,
+        420
+      ],
+      "size": [
+        380,
+        300
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "NKDKleinBoxDetections"
+      },
+      "inputs": [
+        {
+          "localized_name": "detections",
+          "name": "detections",
+          "type": "MASK,BOUNDING_BOX,SEGS",
+          "link": 8
+        },
+        {
+          "localized_name": "action",
+          "name": "action",
+          "type": "COMBO",
+          "widget": {
+            "name": "action"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "tag",
+          "name": "tag",
+          "type": "STRING",
+          "widget": {
+            "name": "tag"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "desc",
+          "name": "desc",
+          "type": "STRING",
+          "widget": {
+            "name": "desc"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "boxes",
+          "name": "boxes",
+          "shape": 7,
+          "type": "NKD_KLEIN_BOXES",
+          "link": 9
+        },
+        {
+          "localized_name": "reference",
+          "name": "reference",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "reference"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "boxes",
+          "name": "boxes",
+          "type": "NKD_KLEIN_BOXES",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "keep",
+        "person",
+        "A woman in a red coat",
+        0,
+        ""
+      ],
+      "widgets_values_named": {
+        "action": "keep",
+        "tag": "person",
+        "desc": "A woman in a red coat",
+        "reference": 0,
+        "nkd_preview": ""
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      4,
+      0,
+      5,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      6,
+      0,
+      8,
+      0,
+      "MASK"
+    ],
+    [
+      4,
+      7,
+      0,
+      8,
+      1,
+      "MASK"
+    ],
+    [
+      5,
+      9,
+      0,
+      11,
+      0,
+      "MASK"
+    ],
+    [
+      6,
+      10,
+      0,
+      11,
+      1,
+      "MASK"
+    ],
+    [
+      7,
+      8,
+      0,
+      12,
+      0,
+      "MASK"
+    ],
+    [
+      8,
+      11,
+      0,
+      13,
+      0,
+      "MASK"
+    ],
+    [
+      9,
+      12,
+      0,
+      13,
+      4,
+      "NKD_KLEIN_BOXES"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}
